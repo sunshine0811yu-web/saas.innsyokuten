@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockSense ご利用ガイド｜仕様と使い方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7; --panel:#0E1F1A; --panel-2:#16302A; --card:#FFFFFF;
+    --ink:#16241F; --soft:#5C6862; --line:#E6E8E3; --line-2:#D5D9D2;
+    --teal:#0F766E; --teal-d:#0B5B55; --teal-l:#E6F2F0;
+    --ok:#15803D; --ok-l:#E7F5EC; --warn:#B45309; --warn-l:#FBEEDD; --danger:#C0392B; --danger-l:#FBEAE8;
+    --head:'Zen Kaku Gothic New', sans-serif;
+    --body:'IBM Plex Sans JP', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+    --sb:268px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.9;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--head);line-height:1.4;letter-spacing:.01em}
+  a{color:var(--teal-d)}
+  .mono{font-family:var(--mono)}
+
+  /* sidebar */
+  aside{position:fixed;top:0;left:0;width:var(--sb);height:100vh;background:var(--panel);color:#cdd6d1;
+    padding:30px 24px;overflow-y:auto;border-right:1px solid #0a1714}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:900;font-size:1.18rem;color:#fff;margin-bottom:6px}
+  .logo .m{width:30px;height:30px;background:var(--teal);border-radius:7px;display:grid;place-items:center}
+  .logo .m svg{width:17px;height:17px;stroke:#fff}
+  aside .sub{font-size:.72rem;color:#7c8a83;font-family:var(--mono);letter-spacing:.08em;margin-bottom:28px}
+  .toc{list-style:none;font-size:.88rem}
+  .toc li{margin:2px 0}
+  .toc a{display:block;color:#aab6b0;text-decoration:none;padding:7px 12px;border-radius:7px;transition:.15s}
+  .toc a:hover{background:var(--panel-2);color:#fff}
+  .toc .grp{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:#5f6f68;text-transform:uppercase;margin:20px 0 6px;padding:0 12px}
+  aside .back{margin-top:26px;display:inline-block;font-size:.82rem;color:#8fd3c8;text-decoration:none}
+
+  main{margin-left:var(--sb);max-width:880px;padding:64px 56px 120px}
+  .doc-head{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:18px}
+  .doc-head .kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;color:var(--teal);text-transform:uppercase}
+  .doc-head h1{font-size:2.4rem;font-weight:900;margin:12px 0 10px}
+  .doc-head p{color:var(--soft)}
+  .updated{font-family:var(--mono);font-size:.74rem;color:var(--soft);margin-top:14px}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  .sn{font-family:var(--mono);font-size:.76rem;color:var(--teal);font-weight:600;letter-spacing:.1em}
+  section h2{font-size:1.6rem;font-weight:700;margin:8px 0 18px}
+  section h3{font-size:1.18rem;font-weight:700;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+  section p{margin:10px 0;color:#2e3b35}
+  ul.b{list-style:none;margin:14px 0;display:grid;gap:9px}
+  ul.b li{padding-left:24px;position:relative}
+  ul.b li::before{content:"";position:absolute;left:2px;top:.7em;width:8px;height:8px;background:var(--teal);border-radius:2px;transform:rotate(45deg)}
+
+  figure.shot{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -20px rgba(20,33,29,.4)}
+  figure.shot .bar{display:flex;gap:6px;padding:10px 13px;background:#f3f4f1;border-bottom:1px solid var(--line)}
+  figure.shot .bar i{width:10px;height:10px;border-radius:50%;background:#cfd4cd}
+  figure.shot img{display:block;width:100%}
+  figcaption{font-family:var(--mono);font-size:.74rem;color:var(--soft);padding:9px 14px;background:#fbfbf9;border-top:1px solid var(--line)}
+
+  .pill{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:5px;letter-spacing:.04em}
+  .p-ok{background:var(--ok-l);color:var(--ok)} .p-warn{background:var(--warn-l);color:var(--warn)}
+  .p-dan{background:var(--danger-l);color:var(--danger)} .p-teal{background:var(--teal-l);color:var(--teal-d)}
+
+  .note{border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;padding:16px 20px;margin:18px 0;font-size:.94rem}
+  .note.warn{border-color:var(--warn);background:var(--warn-l)}
+  .note b{font-family:var(--head)}
+
+  .steps{counter-reset:st;display:grid;gap:14px;margin:18px 0}
+  .steps .st{position:relative;padding:16px 18px 16px 58px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .steps .st::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;
+    background:var(--ink);color:#fff;font-family:var(--mono);font-weight:600;border-radius:7px;display:grid;place-items:center;font-size:.85rem}
+  .steps .st b{font-family:var(--head);display:block;margin-bottom:2px}
+  .steps .st span{font-size:.9rem;color:var(--soft)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+  th{background:var(--ink);color:#eafff9;font-family:var(--head);font-weight:700;font-size:.84rem}
+  tr:last-child td{border-bottom:none}
+  td .mono{font-family:var(--mono)}
+  .price-tag{font-family:var(--mono);font-weight:600;color:var(--teal-d)}
+  .hl{background:var(--teal-l)}
+
+  details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff;overflow:hidden}
+  summary{padding:15px 18px;font-family:var(--head);font-weight:700;cursor:pointer;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;color:var(--teal);font-family:var(--mono);font-size:1.2rem}
+  details[open] summary::after{content:"−"}
+  details .bd{padding:0 18px 16px;color:#2e3b35;font-size:.93rem}
+
+  .flowmap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;font-family:var(--head);font-weight:700}
+  .flowmap .b{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:10px 16px;font-size:.92rem}
+  .flowmap .b.tealb{border-color:var(--teal);color:var(--teal-d);background:var(--teal-l)}
+  .flowmap .ar{color:var(--teal);font-family:var(--mono)}
+
+  @media(max-width:900px){
+    :root{--sb:0px}
+    aside{position:relative;width:100%;height:auto}
+    main{margin-left:0;padding:36px 22px 80px}
+    .toc{columns:2;font-size:.82rem}
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo"><span class="m"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg></span>StockSense</div>
+  <div class="sub">OWNER GUIDE / v1</div>
+  <ul class="toc">
+    <li class="grp">Overview</li>
+    <li><a href="#intro">1. StockSenseとは</a></li>
+    <li><a href="#flow">2. 全体の流れ</a></li>
+    <li class="grp">画面の見方</li>
+    <li><a href="#dashboard">3. ダッシュボード</a></li>
+    <li><a href="#proposals">4. 仕入れ提案</a></li>
+    <li><a href="#purchases">5. 仕入れ一覧</a></li>
+    <li><a href="#inventory">6. 在庫確認</a></li>
+    <li><a href="#daily">7. 売上・ロス・棚卸し</a></li>
+    <li class="grp">仕組み</li>
+    <li><a href="#cycle">8. 仕入れの考え方</a></li>
+    <li><a href="#learn">9. 学習のしくみ</a></li>
+    <li><a href="#routine">10. 1日の運用</a></li>
+    <li class="grp">オプション・料金</li>
+    <li><a href="#options">11. オプション機能</a></li>
+    <li><a href="#pricing">12. 料金プラン</a></li>
+    <li><a href="#faq">13. よくある質問</a></li>
+  </ul>
+  <a href="lp.html" class="back">← かんたん説明（LP）へ戻る</a>
+</aside>
+
+<main>
+  <div class="doc-head">
+    <div class="kicker">StockSense ご利用ガイド</div>
+    <h1>仕様と使い方</h1>
+    <p>飲食店オーナー向けの、在庫・仕入れ管理アプリ「StockSense」の詳しい説明書です。各画面の見方から、仕入れの考え方・料金まで。</p>
+    <div class="updated mono">飲食店向け 在庫・仕入れ管理 ／ POSレジ連携は順次対応予定</div>
+  </div>
+
+  <section id="intro">
+    <div class="sn">01 — OVERVIEW</div>
+    <h2>StockSenseとは</h2>
+    <p>StockSenseは、飲食店の「在庫」と「仕入れ」を一本の流れで管理するアプリです。売上などのデータをもとに、AIが<b>「いつ・何を・どれだけ仕入れるか」</b>を提案し、発注から納品の受け取りまでをサポートします。</p>
+    <ul class="b">
+      <li>勘や気合いに頼っていた仕入れを、データと決まった手順に置き換える</li>
+      <li>余分な発注（廃棄）と、切らし（欠品）の両方を減らす</li>
+      <li>使うほどデータが貯まり、提案が店に馴染んでいく</li>
+    </ul>
+    <div class="note"><b>入力はたった3つ。</b> オーナーがやることは「売上の入力・たまの棚卸し・ロス（廃棄）の記録」だけ。あとはアプリが裏側で学習します。</div>
+  </section>
+
+  <section id="flow">
+    <div class="sn">02 — OVERVIEW</div>
+    <h2>全体の流れ</h2>
+    <p>仕入れは、次の流れで進みます。発注しても在庫はすぐ増えず、<b>「受け取って確定」したときに在庫へ反映</b>されるのがポイントです。</p>
+    <div class="flowmap">
+      <span class="b tealb">AIが提案</span><span class="ar">→</span>
+      <span class="b">発注する</span><span class="ar">→</span>
+      <span class="b">手配中</span><span class="ar">→</span>
+      <span class="b">納品日にお知らせ</span><span class="ar">→</span>
+      <span class="b tealb">確定（受領）→ 在庫に反映</span>
+    </div>
+  </section>
+
+  <section id="dashboard">
+    <div class="sn">03 — 画面の見方</div>
+    <h2>ダッシュボード</h2>
+    <p>ログインして最初に開く画面。その日に対応すべきことが「今やること」に上から優先度順で並びます。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/dashboard.png" alt="ダッシュボード画面"><figcaption>screenshots/dashboard.png — 今やること・KPI・各機能の状況</figcaption></figure>
+    <ul class="b">
+      <li><b>今やること</b>：<span class="pill p-dan">緊急</span> 在庫切れ／<span class="pill p-dan">納品</span> 受領の確定／<span class="pill p-teal">仕入れ</span> 本日の発注／日次の売上入力などを表示</li>
+      <li><b>KPI</b>：本日の予約・登録食材数・未マッピングPOS・要確認レシピをひと目で</li>
+      <li><b>各機能の状況</b>：在庫・ロス記録・売上分析・シフト・予約・食材商品への入り口</li>
+      <li>左下に<b>ご利用プラン</b>を表示（スクリーンショットは「プロ（全機能）」）</li>
+    </ul>
+  </section>
+
+  <section id="proposals">
+    <div class="sn">04 — 画面の見方</div>
+    <h2>仕入れ提案</h2>
+    <p>AIが「今日まとめ買いすべき食材」と「サイクル外でも危ない食材」を提案する画面です。上部に<b>「◯月◯日(◯) の仕入れ提案」</b>と日付が表示されます。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/proposals.png" alt="仕入れ提案画面"><figcaption>screenshots/proposals.png — 提案日の見出しと、サイクルに沿った提案</figcaption></figure>
+    <h3><span class="pill p-teal">定期</span> 定期のまとめ買い</h3>
+    <p>仕入れサイクルが来た食材を、必要な分だけまとめて提案します。サイクルの途中（まだ在庫が持つ）日は、あえて提案を出しません。発注すると業者ごとに「まとめて発注」できます。</p>
+    <h3><span class="pill p-dan">緊急</span> 緊急補充（サイクル外）</h3>
+    <p>サイクルの途中でも、次の仕入れまで在庫が持たない見込みの食材は、赤い別枠で「早めの仕入れを」と警告します。</p>
+    <div class="note"><b>提案が出ないとき。</b> 「本日の定期まとめ買いはありません」と出るのは正常です。各食材はサイクルに沿って、次の時期が近づくと提案されます。売上データが少ない開店直後は提案が出ないことがあります。</div>
+  </section>
+
+  <section id="purchases">
+    <div class="sn">05 — 画面の見方</div>
+    <h2>仕入れ一覧（手配中・受領）</h2>
+    <p>発注した品を業者ごとに管理する画面です。発注した品は<span class="pill p-warn">手配中</span>として並び、届いたら「確定（受領）」を押します。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/purchases.png" alt="仕入れ一覧画面"><figcaption>screenshots/purchases.png — 業者別の手配中・受領済み、発注日つき</figcaption></figure>
+    <ul class="b">
+      <li><b>業者別に表示</b>。各品に「発注日 5/27(水)」などの日付と、発注量を表示</li>
+      <li><span class="pill p-warn">手配中</span>＝発注済み・未受領（在庫にはまだ入っていない）</li>
+      <li><span class="pill p-ok">受領済み</span>＝確定して在庫に反映済み（数日で一覧から自動的に外れます）</li>
+      <li>「確定（受領）」を押すと、実際の数量で在庫に1回だけ加算されます</li>
+    </ul>
+    <div class="note warn"><b>大切な点。</b> 在庫が増えるのは「確定（受領）」を押したときだけです。届いたら必ず確定してください。納品予定日にはダッシュボードがリマインドします。</div>
+  </section>
+
+  <section id="inventory">
+    <div class="sn">06 — 画面の見方</div>
+    <h2>在庫確認</h2>
+    <p>食材ごとの残量・カテゴリ・仕入れサイクル・最終仕入れ日を一覧できます。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/inventory.png" alt="在庫確認画面"><figcaption>screenshots/inventory.png — 残量ゲージと、編集できる仕入れサイクル</figcaption></figure>
+    <ul class="b">
+      <li><b>残量</b>はゲージで表示。少ない順・名前順・カテゴリ順に並び替え可能</li>
+      <li><b>仕入れサイクル</b>（例「3日ごと」）はその場で数字をクリックして変更でき、<b>同じカテゴリの食材すべてに反映</b>されます</li>
+      <li><b>棚卸し</b>ボタンで、実際の在庫数を入力して補正できます</li>
+    </ul>
+    <div class="note"><b>在庫がズレたら棚卸し。</b> システムの在庫と実際が合わないときは、棚卸しで実数を入力すれば直せます。</div>
+  </section>
+
+  <section id="daily">
+    <div class="sn">07 — 画面の見方</div>
+    <h2>売上入力・ロス記録・棚卸し</h2>
+    <ul class="b">
+      <li><b>売上入力</b>：その日の売上を記録。これがAIの予測の土台になります（POS連携は順次対応予定）</li>
+      <li><b>ロス記録</b>：廃棄・まかない・試食などを記録。予測の精度向上に使われます</li>
+      <li><b>棚卸し</b>：実在庫を数えて入力。差分は自動で学習データになります</li>
+    </ul>
+  </section>
+
+  <section id="cycle">
+    <div class="sn">08 — 仕組み</div>
+    <h2>仕入れの考え方（サイクルと緊急）</h2>
+    <p>StockSenseの仕入れは<b>「サイクルでまとめ買い」</b>が基本です。「仕入れサイクル」は、その食材を<b>何日ごとに仕入れるか＝1回で何日分買うか</b>を表します。</p>
+    <ul class="b">
+      <li><b>定期</b>：前回の仕入れからサイクル日数が経つ頃に、サイクル分をまとめて1回だけ提案。毎日チマチマ提案しません</li>
+      <li><b>緊急</b>：サイクルの途中でも、次の仕入れまで在庫が持たない見込みなら、サイクル外の補充として警告</li>
+      <li><b>手配中の考慮</b>：すでに発注済み（入荷予定あり）の分は差し引いて判断するので、二重発注になりません</li>
+    </ul>
+    <div class="note"><b>例（肉・3日サイクル）。</b> 3日分をまとめて発注 → 受け取って在庫に反映 → 次は約3日後に提案。途中で想定より早く減れば「緊急」で先にお知らせします。</div>
+  </section>
+
+  <section id="learn">
+    <div class="sn">09 — 仕組み</div>
+    <h2>学習のしくみ</h2>
+    <p>仕入れ提案は、データが貯まるほど賢くなります。とくに<b>「予測を外したとき」から学びます</b>。</p>
+    <ul class="b">
+      <li>予測どおりに使われたか（売上 vs 提案）を毎日記録し、ズレが続けば予測の係数を自動調整</li>
+      <li>在庫が想定より早く尽きた食材は「予測が甘かった」とみなし、次回から<b>少し多めに仕入れる（安全在庫を自動で引き上げ）</b></li>
+      <li>在庫が安定すれば、引き上げた分はゆるやかに戻す（持ちすぎを自動補正）</li>
+    </ul>
+  </section>
+
+  <section id="routine">
+    <div class="sn">10 — 仕組み</div>
+    <h2>1日の運用フロー</h2>
+    <div class="steps">
+      <div class="st"><b>朝：ダッシュボードを確認</b><span>「今やること」を上から対応。緊急・納品確定があればまず処理。</span></div>
+      <div class="st"><b>仕入れを発注</b><span>サイクルが来た食材を、業者ごとにまとめて発注（→手配中）。</span></div>
+      <div class="st"><b>納品されたら確定（受領）</b><span>仕入れ一覧で「確定」。実数を入れると在庫に反映。</span></div>
+      <div class="st"><b>営業後：売上を入力</b><span>その日の売上を記録。翌日以降の予測精度が上がる。</span></div>
+    </div>
+  </section>
+
+  <section id="options">
+    <div class="sn">11 — オプション</div>
+    <h2>オプション機能</h2>
+    <p>在庫・仕入れの基本機能に加えて、店舗運営まわりの機能をオプションで追加できます。</p>
+    <h3>売上分析</h3>
+    <p>売上推移・人気メニューランキング・原価率／利益率を可視化します。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/analytics.png" alt="売上分析画面"><figcaption>screenshots/analytics.png — 売上推移・メニュー別ランキング・利益分析</figcaption></figure>
+    <h3>シフト管理</h3>
+    <p>スタッフのシフト申請管理と、AIによるシフト自動生成（必要人数設定つき）。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/shift.png" alt="シフト管理画面"><figcaption>screenshots/shift.png — 日別シフト・AIシフト生成</figcaption></figure>
+    <h3>予約管理</h3>
+    <p>公開予約ページ・手動登録・受付設定をまとめて管理できます。</p>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="screenshots/reservations.png" alt="予約管理画面"><figcaption>screenshots/reservations.png — 公開予約URL・日別の予約一覧</figcaption></figure>
+  </section>
+
+  <section id="pricing">
+    <div class="sn">12 — 料金</div>
+    <h2>料金プラン</h2>
+    <p>在庫管理とAI仕入れ提案は、すべてのプランに含まれます。予約・シフト・売上分析は必要なものだけ追加できます。</p>
+    <table>
+      <thead><tr><th>プラン</th><th>月額</th><th>含まれるもの</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>スタンダード</b></td>
+          <td><span class="price-tag">¥7,500</span></td>
+          <td>在庫管理・仕入れサイクル・AI仕入れ提案（定期＋緊急）・発注／受領フロー・棚卸し・ロス記録</td>
+        </tr>
+        <tr>
+          <td><b>オプション</b><br><span class="mono" style="font-size:.76rem;color:var(--soft)">1機能ごと</span></td>
+          <td><span class="price-tag">+¥700</span></td>
+          <td>予約管理／シフト管理／売上分析 から、必要な機能を1つずつ追加（各 ＋700円）</td>
+        </tr>
+        <tr class="hl">
+          <td><b>プロ</b><br><span class="mono" style="font-size:.76rem;color:var(--teal-d)">いちばんお得</span></td>
+          <td><span class="price-tag">¥9,000</span></td>
+          <td>スタンダード ＋ 3オプション全部込み（＋1,500円）。予約・シフト・売上分析をすべて利用</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><b>選び方。</b> オプションが1〜2個なら「スタンダード＋オプション（各＋700円）」、3個すべて使うなら「プロ（9,000円）」が割安です。3個をバラで足すと＋2,100円ですが、プロなら＋1,500円で済みます。</div>
+  </section>
+
+  <section id="faq">
+    <div class="sn">13 — FAQ</div>
+    <h2>よくある質問</h2>
+    <details><summary>発注したのに在庫が増えません</summary><div class="bd">発注しただけでは在庫は増えません。「手配中」の状態です。納品されたら仕入れ一覧で「確定（受領）」を押すと在庫に反映されます。</div></details>
+    <details><summary>在庫が0なのに仕入れ提案に出てきません</summary><div class="bd">すでに発注済み（手配中）の可能性があります。入荷予定があるとみなして二重発注を防ぐため、提案には出ません。仕入れ一覧で「手配中」になっていないか確認してください。また、売上・レシピの紐付けが無い食材は必要量を予測できず提案が出ないことがあります。</div></details>
+    <details><summary>毎日たくさん提案が出てきて困ります</summary><div class="bd">StockSenseはサイクルでまとめ買いする設計です。サイクルが来た食材だけ提案され、途中の日は出ません。もし出すぎる場合は、在庫確認画面で各カテゴリの「仕入れサイクル」を見直してください。</div></details>
+    <details><summary>「受領済み」が一覧に残り続けます</summary><div class="bd">受け取りの確認のため、受領済みは数日（約1〜2日）表示され、その後自動的に一覧から外れます。</div></details>
+    <details><summary>POSレジとは連携できますか</summary><div class="bd">POSレジ連携は順次対応予定です。現在は売上入力画面から手動で記録できます。</div></details>
+  </section>
+
+</main>
+</body>
+</html>

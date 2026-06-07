@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockSense — 飲食店の在庫・仕入れの悩みがなくなる。StockSenseで</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Hanken+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15201C; --soft:#5B665F; --mute:#8A938C;
+    --teal:#0F766E; --teal-d:#0B5B55; --teal-l:#E7F2F0; --mint:#BFE3DC; --mint-l:#E7F2F0;
+    --bg:#FFFFFF; --grey:#F4F6F4; --line:#E7EAE7; --cream:#FBF1E2;
+    --amber:#E0A23F; --amber-d:#B45309; --tomato:#D9694A; --danger:#C0392B;
+    --sans:'Zen Kaku Gothic New', sans-serif;
+    --grot:'Hanken Grotesk','Zen Kaku Gothic New', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{line-height:1.34;letter-spacing:-.01em;font-weight:900}
+  a{color:inherit;text-decoration:none}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);
+    font-weight:700;font-size:1rem;padding:15px 30px;border-radius:11px;border:2px solid transparent;cursor:pointer;transition:.18s;white-space:nowrap}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-d)}
+  .btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--ink)}
+  .btn-sm{padding:10px 20px;font-size:.9rem;border-radius:9px}
+
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--teal-l);color:var(--teal-d);
+    font-weight:700;font-size:.82rem;padding:7px 15px;border-radius:100px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+  nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;letter-spacing:-.02em}
+  .brand .m{width:32px;height:32px;background:var(--teal);border-radius:8px;display:grid;place-items:center}
+  .brand .m svg{width:18px;height:18px;stroke:#fff}
+  .nav-links{display:flex;align-items:center;gap:32px;font-size:.94rem;font-weight:500}
+  .nav-links a.lnk{color:var(--soft)}.nav-links a.lnk:hover{color:var(--ink)}
+  @media(max-width:760px){.nav-links a.lnk{display:none}}
+
+  /* hero 2-col */
+  .hero{padding:72px 0 40px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:50px;align-items:center}
+  .hero .chip{margin-bottom:24px}
+  .hero h1{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.02em}
+  .hero h1 .hl{color:var(--teal)}
+  .hero p.lead{font-size:1rem;color:var(--soft);max-width:28em;margin:22px 0 28px;line-height:1.85}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .note{margin-top:18px;font-size:.85rem;color:var(--mute)}
+  .hero-ill{width:100%;height:auto;display:block}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:22px}.hero-art{max-width:400px;margin:4px auto 0}}
+
+  /* product showcase */
+  .showcase{padding:18px 0 30px}
+  .showcase .cap{text-align:center;color:var(--mute);font-size:.85rem;margin-top:14px}
+  .frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 40px 80px -36px rgba(21,32,28,.4), 0 8px 24px -12px rgba(21,32,28,.14);background:#fff}
+  /* 画像サイズを統一（同じ比率でクロップ） */
+  .frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .frame.crop .clip{aspect-ratio:16/9;overflow:hidden}
+  .frame.crop .clip img{aspect-ratio:auto;height:100%;object-fit:cover;object-position:top}
+
+  section{padding:92px 0}
+  .grey{background:var(--grey)}
+  .dark{background:var(--ink);color:#EAF0ED}
+  .center{text-align:center}
+  .head{max-width:34em;margin:0 auto 54px}
+  .head h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+  .head--wide{max-width:48em}
+  .head--wide h2{font-size:clamp(1.55rem,3.4vw,2.3rem)}
+  .head p{color:var(--soft);font-size:1.08rem;margin-top:16px}
+  .dark .head p{color:#aab6b0}
+  .eg{display:block;margin-bottom:16px}
+
+  /* problem cards w/ illustration */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 28px 30px;text-align:left}
+  .pcard .ill{width:100%;height:120px;margin-bottom:16px}
+  .pcard h3{font-size:1.18rem;margin-bottom:6px}
+  .pcard p{color:var(--soft);font-size:.95rem}
+  @media(max-width:820px){.cards3{grid-template-columns:1fr}}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:10px}
+  .fstep{position:relative;text-align:center;padding:0 12px}
+  .fstep .n{width:62px;height:62px;border-radius:16px;background:#fff;border:2px solid var(--mint);
+    display:grid;place-items:center;margin:0 auto 16px;position:relative;z-index:2}
+  .fstep .n svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:2}
+  .fstep.key .n{background:var(--teal);border-color:var(--teal)} .fstep.key .n svg{stroke:#fff}
+  .fstep .b{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+    font-family:var(--grot);font-weight:800;font-size:.72rem;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;z-index:3}
+  .fstep::before{content:"";position:absolute;top:30px;left:-50%;width:100%;height:2px;background:var(--mint);z-index:1}
+  .fstep:first-child::before{display:none}
+  .fstep h4{font-size:1rem;margin-bottom:4px}
+  .fstep p{font-size:.84rem;color:var(--soft);line-height:1.6}
+  @media(max-width:820px){.flow{grid-template-columns:1fr;gap:12px}.fstep{text-align:left;display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center}.fstep .n{margin:0}.fstep::before{display:none}}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:1fr 1.12fr;gap:60px;align-items:center;margin-bottom:104px}
+  .feat:last-child{margin-bottom:0}
+  .feat.rev .txt{order:2}
+  .feat .chip{margin-bottom:18px}
+  .feat h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+  .feat p{color:var(--soft);font-size:1.05rem;margin-top:14px}
+  .feat ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+  .feat li{padding-left:30px;position:relative;font-weight:500}
+  .feat li::before{content:"";position:absolute;left:0;top:.36em;width:20px;height:20px;border-radius:50%;background:var(--teal-l);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg>");
+    background-size:13px;background-repeat:no-repeat;background-position:center}
+  @media(max-width:860px){.feat{grid-template-columns:1fr;gap:30px}.feat.rev .txt{order:0}}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px 30px;display:flex;flex-direction:column}
+  .plan.pro{background:var(--ink);color:#EAF0ED;border-color:var(--ink);position:relative}
+  .plan .tag{font-family:var(--grot);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+  .plan.pro .tag{color:#7fd8cb}
+  .plan h3{font-size:1.4rem;margin:8px 0 2px}
+  .ribbon{position:absolute;top:24px;right:24px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:700;padding:5px 13px;border-radius:100px}
+  .price{font-family:var(--grot);font-weight:800;font-size:2.9rem;line-height:1;margin:16px 0 6px;letter-spacing:-.02em}
+  .price small{font-family:var(--sans);font-size:.9rem;font-weight:500;color:var(--mute)}
+  .plan.pro .price small{color:#9fb0a9}
+  .plan .desc{font-size:.92rem;color:var(--soft);min-height:3em;margin-bottom:20px}
+  .plan.pro .desc{color:#9fb0a9}
+  .plan ul{list-style:none;display:grid;gap:12px;margin-bottom:28px;font-size:.94rem}
+  .plan li{padding-left:28px;position:relative}
+  .plan li::before{content:"";position:absolute;left:0;top:.3em;width:18px;height:18px;border-radius:50%;background:var(--teal-l);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg>");background-size:12px;background-repeat:no-repeat;background-position:center}
+  .plan li.opt{color:var(--mute)}
+  .plan li.opt::before{background:#F0E6D8;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B45309' stroke-width='3.4' stroke-linecap='round'><path d='M12 5v14M5 12h14'/></svg>");background-size:11px;background-repeat:no-repeat;background-position:center}
+  .plan.pro li::before{background:rgba(127,216,203,.18)}
+  .plan .foot{margin-top:auto}
+  @media(max-width:860px){.plans{grid-template-columns:1fr}}
+  .pricenote{margin-top:26px;text-align:center;color:var(--soft);font-size:.95rem}
+  .pricenote b{color:var(--ink)}
+
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .gal .cap{padding-top:16px}
+  .gal h4{font-size:1.15rem;margin-bottom:4px}
+  .gal p{font-size:.9rem;color:var(--soft)}
+  @media(max-width:760px){.gal{grid-template-columns:1fr}}
+
+  .ctaband{text-align:center;position:relative;overflow:hidden}
+  .ctaband h2{font-size:clamp(2rem,4.6vw,3.1rem);color:#fff}
+  .ctaband p{color:#aab6b0;margin:18px auto 32px;max-width:32em;font-size:1.08rem}
+  .ctaband .veg{position:absolute;opacity:.5}
+
+  footer{background:var(--ink);color:#9fb0a9;padding:46px 0;font-size:.86rem;border-top:1px solid #243a33}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  footer .brand{color:#fff;font-size:1.05rem}
+
+  /* 読みやすい改行（PCのみ。スマホでは自然折り返し） */
+  .br-pc{display:inline}
+
+  /* ── スマホ対応 ── */
+  @media(max-width:760px){
+    .br-pc{display:none}
+    .wrap{padding:0 20px}
+    section{padding:56px 0}
+    .hero{padding:44px 0 22px}
+    .hero h1{font-size:2.2rem}
+    .hero p.lead{font-size:1.05rem;margin:20px 0 26px}
+    .showcase{padding:6px 0 16px}
+    .head{margin-bottom:36px}
+    .head h2{font-size:1.7rem}
+    .feat{margin-bottom:60px;gap:26px}
+    .feat h3{font-size:1.45rem}
+    .flow{gap:14px}
+    .pcard{padding:24px 22px 26px}
+    .plan{padding:30px 24px}
+    .hero .actions .btn{flex:1 1 100%}
+  }
+  @media(max-width:430px){
+    .hero h1{font-size:2rem}
+    .head h2{font-size:1.55rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="m"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg></span>StockSense</div>
+    <div class="nav-links">
+      <a class="lnk" href="#problem">悩み</a>
+      <a class="lnk" href="#features">特長</a>
+      <a class="lnk" href="#pricing">料金</a>
+      <a class="lnk" href="guide.html">詳しい使い方</a>
+      <a class="btn btn-primary btn-sm" href="#" data-register>ご利用はこちら</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="chip"><span class="dot"></span>飲食店のための 在庫・仕入れAI</span>
+      <h1>仕入れの悩みがなくなる<br><span class="hl">StockSense</span>で</h1>
+      <p class="lead">「多すぎて捨てる」「足りなくて慌てる」をなくす。<br class="br-pc">StockSenseが、いつ・何を・どれだけ仕入れるかを提案。<br class="br-pc">発注から受け取りまで、ひとつの流れに。</p>
+      <div class="actions">
+        <a href="#" data-register class="btn btn-primary">ご利用はこちら</a>
+        <a href="#pricing" class="btn btn-line">料金プランを見る</a>
+      </div>
+      <p class="note">月額7,500円から ／ POSレジ連携は順次対応予定</p>
+    </div>
+    <div class="hero-art">
+      <svg class="hero-ill" viewBox="0 0 480 430" role="img" aria-label="在庫が整い、サイクルで仕入れが届くイメージ">
+        <circle cx="330" cy="150" r="160" fill="#E7F2F0"/>
+        <circle cx="92" cy="330" r="78" fill="#FBF1E2"/>
+        <!-- crate w/ veg -->
+        <g>
+          <rect x="40" y="288" width="150" height="92" rx="10" fill="#fff" stroke="#0F766E" stroke-width="2.5"/>
+          <path d="M40 312 H190" stroke="#BFE3DC" stroke-width="2.5"/>
+          <path d="M72 312 V380 M115 312 V380 M158 312 V380" stroke="#BFE3DC" stroke-width="2.5"/>
+          <circle cx="78" cy="278" r="22" fill="#D9694A"/>
+          <path d="M78 256 q6 -10 14 -6 q-4 8 -14 8 q-10 0 -14 -8 q8 -4 14 6" fill="#0F766E"/>
+          <path d="M126 282 q26 -30 50 -10 q-6 34 -50 18 q-2 -2 0 -8" fill="#9FD5CC"/>
+          <path d="M134 282 q20 -8 36 -2" stroke="#0F766E" stroke-width="2" fill="none"/>
+        </g>
+        <!-- app card -->
+        <g>
+          <rect x="128" y="84" width="246" height="212" rx="18" fill="#fff" stroke="#E2E8E5" stroke-width="2"/>
+          <path d="M128 102 a18 18 0 0 1 18 -18 h210 a18 18 0 0 1 18 18 v26 h-246 z" fill="#0F766E"/>
+          <circle cx="150" cy="106" r="7" fill="#fff"/>
+          <rect x="164" y="100" width="74" height="6" rx="3" fill="#fff" opacity=".95"/>
+          <rect x="164" y="111" width="48" height="5" rx="2.5" fill="#fff" opacity=".55"/>
+          <g>
+            <circle cx="156" cy="160" r="13" fill="#0F766E"/>
+            <path d="M150 160 l4 4 l8 -9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="180" y="151" width="160" height="9" rx="4.5" fill="#D7ECE8"/>
+            <rect x="180" y="164" width="96" height="7" rx="3.5" fill="#EFF4F2"/>
+          </g>
+          <g>
+            <circle cx="156" cy="205" r="13" fill="#0F766E"/>
+            <path d="M150 205 l4 4 l8 -9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="180" y="196" width="140" height="9" rx="4.5" fill="#D7ECE8"/>
+            <rect x="180" y="209" width="110" height="7" rx="3.5" fill="#EFF4F2"/>
+          </g>
+          <g>
+            <circle cx="156" cy="250" r="13" fill="#fff" stroke="#BFE3DC" stroke-width="2.5"/>
+            <rect x="180" y="241" width="120" height="9" rx="4.5" fill="#D7ECE8"/>
+            <rect x="180" y="254" width="80" height="7" rx="3.5" fill="#EFF4F2"/>
+          </g>
+        </g>
+        <!-- calendar/cycle chip -->
+        <g>
+          <rect x="300" y="44" width="118" height="118" rx="16" fill="#fff" stroke="#E2E8E5" stroke-width="2"/>
+          <path d="M300 60 a16 16 0 0 1 16 -16 h86 a16 16 0 0 1 16 16 v14 h-118 z" fill="#E0A23F"/>
+          <circle cx="324" cy="54" r="3.5" fill="#fff"/><circle cx="394" cy="54" r="3.5" fill="#fff"/>
+          <path d="M359 92 a26 26 0 1 1 -24 15" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+          <path d="M359 80 l2 14 l-13 -4 z" fill="#0F766E"/>
+          <text x="359" y="138" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="800" font-size="13" fill="#B4843A">3日</text>
+        </g>
+        <path d="M408 196 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#E0A23F"/>
+        <circle cx="60" cy="120" r="6" fill="#BFE3DC"/>
+        <circle cx="430" cy="300" r="8" fill="#BFE3DC"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="showcase">
+  <div class="wrap">
+    <div class="frame crop"><div class="clip"><img src="screenshots/dashboard.png" alt="StockSense ダッシュボード画面"></div></div>
+    <p class="cap">実際のダッシュボード画面（プロプラン）</p>
+  </div>
+</div>
+
+<section id="problem" class="grey">
+  <div class="wrap">
+    <div class="head center">
+      <span class="chip eg">こんな悩み、ありませんか？</span>
+      <h2>仕入れは<br>ずっと勘まかせ。</h2>
+    </div>
+    <div class="cards3">
+      <div class="pcard">
+        <svg class="ill" viewBox="0 0 200 120" role="img" aria-label="多めに頼んで捨てる">
+          <ellipse cx="100" cy="108" rx="62" ry="9" fill="#EDEFEC"/>
+          <path d="M64 44 h72 l-7 60 a6 6 0 0 1 -6 5 H77 a6 6 0 0 1 -6 -5 z" fill="#fff" stroke="#0F766E" stroke-width="2.5"/>
+          <path d="M83 56 l4 44 M100 56 v44 M117 56 l-4 44" stroke="#BFE3DC" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="56" y="33" width="88" height="12" rx="6" fill="#0F766E"/>
+          <rect x="90" y="22" width="20" height="9" rx="4" fill="#0F766E"/>
+          <g transform="rotate(20 118 22)">
+            <path d="M112 6 l10 26 -16 0 z" fill="#E0A23F"/>
+            <path d="M104 6 q4 -8 8 -6 M112 4 q2 -8 7 -7 M120 6 q5 -7 9 -4" stroke="#0F766E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M150 40 l0 16 M150 56 l-6 -6 M150 56 l6 -6" stroke="#D9694A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>多めに頼んで、捨てる</h3>
+        <p>足りないのが怖くて、つい多めに発注。気づけば期限切れで廃棄に。</p>
+      </div>
+      <div class="pcard">
+        <svg class="ill" viewBox="0 0 200 120" role="img" aria-label="切らして慌てる">
+          <ellipse cx="100" cy="108" rx="62" ry="9" fill="#EDEFEC"/>
+          <rect x="44" y="40" width="112" height="58" rx="6" fill="#fff" stroke="#0F766E" stroke-width="2.5"/>
+          <path d="M44 69 H156" stroke="#0F766E" stroke-width="2.5"/>
+          <rect x="54" y="48" width="16" height="16" rx="3" fill="#BFE3DC"/>
+          <rect x="76" y="48" width="16" height="16" rx="3" fill="#BFE3DC"/>
+          <rect x="54" y="75" width="16" height="16" rx="3" fill="#BFE3DC"/>
+          <rect x="100" y="48" width="44" height="16" rx="3" fill="none" stroke="#C9A24A" stroke-width="2" stroke-dasharray="5 4"/>
+          <rect x="82" y="75" width="62" height="16" rx="3" fill="none" stroke="#C9A24A" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="140" cy="36" r="16" fill="#C0392B"/>
+          <path d="M140 28 v9 M140 43 h.1" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <h3>切らして、慌てる</h3>
+        <p>ランチ前に「あれが無い！」。仕入れサイクルの途中で在庫が尽きる。</p>
+      </div>
+      <div class="pcard">
+        <svg class="ill" viewBox="0 0 200 120" role="img" aria-label="人が変わるとわからない">
+          <ellipse cx="100" cy="108" rx="62" ry="9" fill="#EDEFEC"/>
+          <g opacity=".4">
+            <circle cx="68" cy="52" r="16" fill="#BFE3DC"/>
+            <path d="M44 100 a24 22 0 0 1 48 0 z" fill="#BFE3DC"/>
+          </g>
+          <circle cx="118" cy="50" r="20" fill="#0F766E"/>
+          <path d="M86 102 a32 28 0 0 1 64 0 z" fill="#0F766E"/>
+          <circle cx="150" cy="28" r="17" fill="#fff" stroke="#E0A23F" stroke-width="2.5"/>
+          <path d="M144 24 a6 6 0 1 1 8 5 c-2 1.5 -2 3 -2 4.5" stroke="#E0A23F" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <circle cx="150" cy="38" r="1.6" fill="#E0A23F"/>
+          <circle cx="134" cy="40" r="3" fill="#fff" stroke="#E0A23F" stroke-width="1.6"/>
+        </svg>
+        <h3>人が変わると、わからない</h3>
+        <p>仕入れの“さじ加減”が、特定の人の頭の中だけにある。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head center">
+      <span class="chip eg">解決のしくみ</span>
+      <h2>仕入れが<br>一つの流れになる</h2>
+      <p>発注しても在庫はすぐ増えません。<br class="br-pc">「受け取って確定」したときに在庫へ反映。<br class="br-pc">二重発注も自動で防ぎます。</p>
+    </div>
+    <div class="flow">
+      <div class="fstep key"><span class="b">1</span><div class="n"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M9 18h6M10 21h4"/><path d="M12 5a6 6 0 0 1 4 10.5c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2A6 6 0 0 1 12 5z"/></svg></div><div class="ft"><h4>AIが提案</h4><p>サイクルが来た食材をまとめて提案</p></div></div>
+      <div class="fstep"><span class="b">2</span><div class="n"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div><div class="ft"><h4>発注する</h4><p>業者ごとにワンタップ</p></div></div>
+      <div class="fstep"><span class="b">3</span><div class="n"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div><div class="ft"><h4>手配中</h4><p>入荷待ちとして管理</p></div></div>
+      <div class="fstep"><span class="b">4</span><div class="n"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg></div><div class="ft"><h4>納品をお知らせ</h4><p>予定日にリマインド</p></div></div>
+      <div class="fstep key"><span class="b">5</span><div class="n"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 12 4l8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M9 12.5l2 2 4-4"/></svg></div><div class="ft"><h4>受領で在庫反映</h4><p>確定すると在庫に加算</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="grey">
+  <div class="wrap">
+    <div class="head center head--wide">
+      <span class="chip eg">3つの特長</span>
+      <h2>「見る・決める・受け取る」を、まとめて。</h2>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <span class="chip">01　在庫と仕入れサイクル</span>
+        <h3>在庫も“何日ごとに買うか”も、ひと目で。</h3>
+        <p>食材ごとの残量をゲージで表示。<br class="br-pc">「仕入れサイクル（＝まとめ買いの単位）」はカテゴリ単位で、<br class="br-pc">数字をクリックするだけで変更できます。</p>
+        <ul>
+          <li>残量・カテゴリ・最終仕入れ日を一覧で把握</li>
+          <li>「3日ごと」など店のリズムに合わせて編集</li>
+          <li>棚卸しで実数をサッと補正</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="screenshots/inventory.png" alt="在庫確認画面"></div>
+    </div>
+
+    <div class="feat rev">
+      <div class="txt">
+        <span class="chip">02　AI仕入れ提案</span>
+        <h3>サイクルでまとめ買い<br>危ない時だけ緊急</h3>
+        <p>サイクルが来た食材だけまとめて提案するから、<br class="br-pc">毎日チマチマ出ません。<br class="br-pc">途中で在庫が危ない食材は「緊急補充」として別枠で警告します。</p>
+        <ul>
+          <li>売上・天気・曜日・祝日から必要量を予測</li>
+          <li>サイクル外でも“危ない時”は緊急アラート</li>
+          <li>「いつの提案か」が日付つきで明確</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="screenshots/proposals.png" alt="仕入れ提案画面"></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <span class="chip">03　発注 → 受領フロー</span>
+        <h3>発注から受け取りまで<br>迷わない</h3>
+        <p>発注した品は「手配中」として業者別に整理。<br class="br-pc">納品予定日にお知らせし、「確定（受領）」で在庫に反映。<br class="br-pc">切らした実績はAIが学習し、次回から多めに仕入れます。</p>
+        <ul>
+          <li>業者ごと・日付つきで手配状況がわかる</li>
+          <li>受け取ったら確定 → 在庫に1回だけ加算</li>
+          <li>使うほど精度が上がる自動学習</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="screenshots/purchases.png" alt="仕入れ一覧画面"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head center">
+      <span class="chip eg">料金プラン</span>
+      <h2>基本は月7,500円<br>必要な機能だけ足せる</h2>
+      <p>在庫管理とAI仕入れ提案はすべてのプランに込み。<br class="br-pc">予約・シフト・売上分析は必要なものだけ追加できます。</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">Standard</span>
+        <h3>スタンダード</h3>
+        <div class="price">¥7,500<small> /月</small></div>
+        <div class="desc">在庫と仕入れの“芯”の機能。まずはここから。</div>
+        <ul>
+          <li>在庫管理・仕入れサイクル</li>
+          <li>AI仕入れ提案（定期＋緊急）</li>
+          <li>発注・手配中・受領フロー</li>
+          <li>棚卸し・ロス記録</li>
+          <li class="opt">予約・シフト・売上分析はオプション</li>
+        </ul>
+        <div class="foot"><a href="#" data-register class="btn btn-line" style="width:100%">このプランで始める</a></div>
+      </div>
+
+      <div class="plan">
+        <span class="tag">Option</span>
+        <h3>オプション</h3>
+        <div class="price">+¥700<small> /機能・月〜</small></div>
+        <div class="desc">スタンダードに、必要な機能を1つずつ追加。</div>
+        <ul>
+          <li>予約管理（＋700円）</li>
+          <li>シフト管理（＋700円）</li>
+          <li>売上分析（＋700円）</li>
+        </ul>
+        <div class="foot"><a href="#" data-register class="btn btn-line" style="width:100%">機能を選んで追加</a></div>
+      </div>
+
+      <div class="plan pro">
+        <span class="ribbon">いちばんお得</span>
+        <span class="tag">Pro</span>
+        <h3>プロ</h3>
+        <div class="price">¥9,000<small> /月</small></div>
+        <div class="desc">3つのオプションを全部込みで（＋1,500円）。バラで足すよりお得。</div>
+        <ul>
+          <li>スタンダードの全機能</li>
+          <li>予約管理</li>
+          <li>シフト管理（AIシフト生成）</li>
+          <li>売上分析（原価率・利益率）</li>
+        </ul>
+        <div class="foot"><a href="#" data-register class="btn btn-primary" style="width:100%">プロで全部使う</a></div>
+      </div>
+    </div>
+    <p class="pricenote">オプションが1〜2個なら<b>「スタンダード＋オプション」</b>、3個すべて使うなら<b>「プロ（9,000円）」</b>がお得です。3個バラで＋2,100円のところ、プロなら＋1,500円。</p>
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap">
+    <div class="head center head--wide">
+      <span class="chip eg">オプション機能</span>
+      <h2>店舗運営まわりも、ひとつに。</h2>
+    </div>
+    <div class="gal">
+      <figure>
+        <div class="frame"><img src="screenshots/analytics.png" alt="売上分析画面"></div>
+        <div class="cap"><h4>売上分析</h4><p>売上推移・人気メニュー・原価率／利益率を可視化。</p></div>
+      </figure>
+      <figure>
+        <div class="frame"><img src="screenshots/shift.png" alt="シフト管理画面"></div>
+        <div class="cap"><h4>シフト管理</h4><p>スタッフ申請とAIによるシフト自動生成。</p></div>
+      </figure>
+      <figure>
+        <div class="frame"><img src="screenshots/reservations.png" alt="予約管理画面"></div>
+        <div class="cap"><h4>予約管理</h4><p>公開予約ページ・手動登録・受付設定。</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark ctaband">
+  <svg class="veg" style="left:-30px;bottom:-20px;width:150px" viewBox="0 0 120 120"><path d="M30 70 q30 -50 60 -20 q-8 50 -60 30 q-4 -4 0 -10" fill="#1f4a42"/><path d="M40 66 q24 -12 44 -4" stroke="#2f6a5e" stroke-width="3" fill="none"/></svg>
+  <svg class="veg" style="right:-10px;top:-10px;width:90px" viewBox="0 0 120 120"><circle cx="60" cy="64" r="40" fill="#1f4a42"/><path d="M60 24 q10 -16 24 -10 q-7 14 -24 14 q-17 0 -24 -14 q14 -6 24 10" fill="#2f6a5e"/></svg>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="chip eg" style="background:rgba(127,216,203,.16);color:#9fe6da">Get started</span>
+    <h2>仕入れを、店の“仕組み”に。</h2>
+    <p>使うほどデータが貯まり、提案は店に馴染んでいきます。まずはスタンダードから、必要になったら機能を足すだけ。</p>
+    <div class="actions" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#" data-register class="btn btn-primary">ご利用はこちら</a>
+      <a href="guide.html" class="btn btn-line" style="background:transparent;color:#fff;border-color:#3a564e">詳しい使い方を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;background:var(--teal);border-radius:7px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg></span>StockSense</div>
+    <div>飲食店向け 在庫・仕入れ管理 — © 2026 StockSense</div>
+  </div>
+</footer>
+
+<script>
+  // ▼▼▼ アプリをデプロイしたら、この1行だけ本番URLに変更してください（末尾スラッシュ不要） ▼▼▼
+  //   例: var APP_BASE_URL = "https://app.stocksense.jp";
+  var APP_BASE_URL = "https://YOUR-APP-URL.example.com";
+  // ▲▲▲ ここまで ▲▲▲
+  var registerUrl = APP_BASE_URL.replace(/\/+$/, "") + "/register";
+  document.querySelectorAll("[data-register]").forEach(function (el) {
+    el.setAttribute("href", registerUrl);
+  });
+</script>
+
+</body>
+</html>
