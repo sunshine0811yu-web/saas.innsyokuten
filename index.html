@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>StockSense モニター募集ポスター</title>
+<style>
+  :root {
+    --base: #faf6ed;
+    --base-soft: #f4ede0;
+    --base-warm: #efe6d4;
+    --main: #2d2a26;
+    --main-soft: #4a4640;
+    --main-mute: #8a8278;
+    --accent: #c8612d;
+    --accent-light: #e89867;
+    --accent-soft: #f5dbc4;
+    --line: #d8cfb8;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #1f1d1a;
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    color: var(--main);
+    line-height: 1.45;
+    padding: 24px 0;
+  }
+
+  .poster {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--base);
+    position: relative;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    html, body { background: white; padding: 0; }
+    .poster { box-shadow: none; margin: 0; }
+    @page { size: A4; margin: 0; }
+  }
+
+  /* ===== ヘッダー ===== */
+  .header {
+    background: var(--main);
+    color: var(--base);
+    padding: 3mm 14mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 4.5mm;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+  }
+  .brand .em { color: var(--accent-light); }
+  .recruit-tag {
+    font-size: 2.3mm;
+    color: var(--accent-light);
+    letter-spacing: 0.32em;
+    font-weight: 600;
+  }
+
+  /* ===== フック ===== */
+  .hook {
+    padding: 5mm 14mm 4mm;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 5mm;
+    align-items: center;
+    border-bottom: 0.3mm solid var(--line);
+  }
+  .speech {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--main);
+    padding: 1mm 3mm;
+    border-radius: 2.5mm 2.5mm 2.5mm 0;
+    font-size: 2.6mm;
+    font-weight: 700;
+    margin-bottom: 2mm;
+  }
+  .hook h1 {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 7mm;
+    line-height: 1.3;
+    color: var(--main);
+    margin-bottom: 2.5mm;
+    font-weight: 700;
+  }
+  .hook h1 .em {
+    color: var(--accent);
+    border-bottom: 0.5mm solid var(--accent);
+    padding-bottom: 0.3mm;
+  }
+  .hook p {
+    font-size: 2.6mm;
+    color: var(--main-soft);
+    line-height: 1.6;
+  }
+  .hook .highlight {
+    background: linear-gradient(transparent 65%, var(--accent-soft) 65%);
+    font-weight: 700;
+    color: var(--main);
+  }
+  .hook-stats {
+    background: var(--paper);
+    border-left: 0.8mm solid var(--accent);
+    padding: 3mm 4mm;
+    border-radius: 0 1.5mm 1.5mm 0;
+  }
+  .hook-stats .head {
+    font-size: 2.2mm;
+    color: var(--accent);
+    letter-spacing: 0.26em;
+    font-weight: 700;
+    margin-bottom: 1.5mm;
+  }
+  .hook-stats .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.2mm 0;
+    border-bottom: 0.2mm dashed var(--line);
+    font-size: 2.4mm;
+  }
+  .hook-stats .row:last-child { border-bottom: none; }
+  .hook-stats .row .label { color: var(--main-soft); }
+  .hook-stats .row .num {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 3.5mm;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hook-stats .row .num .unit { font-size: 2.3mm; color: var(--main); }
+
+  /* ===== 機能セクション ===== */
+  .features {
+    padding: 4mm 14mm 4.1mm;
+  }
+  .features-eyebrow {
+    font-size: 2.55mm;
+    color: var(--accent);
+    letter-spacing: 0.32em;
+    font-weight: 700;
+    margin-bottom: 1.55mm;
+  }
+  .features-title {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 5.5mm;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--main);
+    margin-bottom: 3.4mm;
+  }
+  .features-title .em { color: var(--accent); }
+
+  .plan-section { margin-bottom: 3.4mm; }
+  .plan-section:last-child { margin-bottom: 0; }
+  .plan-header {
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+    margin-bottom: 2.1mm;
+    padding-bottom: 1.35mm;
+    border-bottom: 0.4mm solid var(--main);
+  }
+  .plan-badge {
+    background: var(--main);
+    color: var(--accent-light);
+    padding: 1.15mm 3.2mm;
+    font-size: 2.85mm;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  .plan-badge.pro { background: var(--accent); color: var(--paper); }
+  .plan-headline {
+    font-size: 3.75mm;
+    font-weight: 700;
+    color: var(--main);
+    flex: 1;
+  }
+  .plan-price {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 4.3mm;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .plan-price .small { font-size: 2.75mm; color: var(--main-mute); font-weight: 500; }
+
+  .feature-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.45mm;
+  }
+  .feature-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.45mm;
+  }
+  .feature-card {
+    background: var(--paper);
+    border: 0.3mm solid var(--line);
+    border-radius: 1.5mm;
+    padding: 3.7mm 4.1mm;
+  }
+  .feature-card .feature-name {
+    font-size: 3.7mm;
+    font-weight: 700;
+    color: var(--main);
+    margin-bottom: 1.25mm;
+    line-height: 1.2;
+  }
+  .feature-card .feature-name .num {
+    color: var(--accent);
+    font-family: "Hiragino Mincho ProN", serif;
+    margin-right: 0.8mm;
+  }
+  .feature-card .feature-detail {
+    font-size: 2.85mm;
+    color: var(--main-soft);
+    line-height: 1.55;
+  }
+  .feature-card .feature-detail .em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== 時間バンド ===== */
+  .time-band {
+    padding: 2mm 14mm 2.3mm;
+    background: var(--main);
+    color: var(--base);
+    border-top: 0.4mm solid var(--accent);
+  }
+  .time-band-eyebrow {
+    font-size: 1.9mm;
+    color: var(--accent-light);
+    letter-spacing: 0.32em;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.4mm;
+  }
+  .time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 2mm;
+  }
+  .time-card {
+    background: rgba(255,255,255,0.06);
+    border: 0.3mm solid rgba(232, 152, 103, 0.3);
+    border-radius: 1.2mm;
+    padding: 1.5mm 2mm;
+    text-align: center;
+  }
+  .time-card.highlight {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+  .time-card .t-label {
+    font-size: 1.9mm;
+    color: var(--accent-light);
+    font-weight: 700;
+    margin-bottom: 0.6mm;
+  }
+  .time-card.highlight .t-label { color: var(--paper); }
+  .time-card .t-compare {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1.5mm;
+    margin-bottom: 0.5mm;
+  }
+  .time-card .before {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 3.3mm;
+    color: var(--main-mute);
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+  }
+  .time-card .arrow-time { color: var(--accent-light); font-size: 2.5mm; }
+  .time-card .after {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 4.2mm;
+    color: var(--accent-light);
+    font-weight: 700;
+  }
+  .time-card.highlight .after { color: var(--paper); font-size: 5.4mm; }
+  .time-card.highlight .after .small { font-size: 2.1mm; }
+  .time-card .t-note {
+    font-size: 1.7mm;
+    color: rgba(250, 246, 237, 0.75);
+    line-height: 1.3;
+  }
+  .time-card.highlight .t-note { color: rgba(255,255,255,0.95); font-weight: 600; }
+
+  /* ===== ROI + 価格 ===== */
+  .sim-price {
+    padding: 3.2mm 14mm 3.4mm;
+    background: var(--base-warm);
+    border-top: 0.3mm solid var(--line);
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3.8mm;
+    align-items: stretch;
+  }
+  .sim-eyebrow {
+    font-size: 2.1mm;
+    color: var(--accent);
+    letter-spacing: 0.32em;
+    font-weight: 700;
+    margin-bottom: 0.8mm;
+  }
+  .sim-title {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 3.6mm;
+    font-weight: 700;
+    margin-bottom: 2mm;
+    color: var(--main);
+    line-height: 1.3;
+  }
+  .sim-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border-radius: 1.2mm;
+    overflow: hidden;
+  }
+  .sim-table tr { border-bottom: 0.2mm solid var(--line); }
+  .sim-table tr:last-child { border-bottom: none; }
+  .sim-table td {
+    padding: 1.4mm 2.9mm;
+    font-size: 2.5mm;
+    vertical-align: middle;
+  }
+  .sim-table td:first-child { color: var(--main-soft); }
+  .sim-table td:last-child {
+    text-align: right;
+    font-weight: 700;
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 3.4mm;
+    color: var(--main);
+    white-space: nowrap;
+  }
+  .sim-table tr.result { background: var(--main); }
+  .sim-table tr.result td { color: var(--base); padding: 1.9mm 2.9mm; }
+  .sim-table tr.result td:last-child { color: var(--accent-light); font-size: 3.2mm; }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .sim-note {
+    font-size: 1.7mm;
+    color: var(--main-mute);
+    margin-top: 1.3mm;
+    line-height: 1.35;
+  }
+  .sim-note sup { color: var(--accent); font-weight: 700; }
+
+  .price-block {
+    background: var(--main);
+    color: var(--base);
+    border-radius: 1.2mm;
+    padding: 3.5mm 4mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .price-block .label {
+    font-size: 2.1mm;
+    color: var(--accent-light);
+    letter-spacing: 0.28em;
+    margin-bottom: 0.8mm;
+    font-weight: 700;
+  }
+  .price-block .title-mini {
+    font-size: 2.5mm;
+    font-weight: 600;
+    line-height: 1.3;
+    opacity: 0.9;
+  }
+  .price-block .old {
+    color: var(--main-mute);
+    font-size: 2.4mm;
+    position: relative;
+    display: inline-block;
+    margin-top: 1.2mm;
+  }
+  .price-block .old::before {
+    content: "";
+    position: absolute;
+    left: -1mm; right: -1mm;
+    top: 55%;
+    height: 0.3mm;
+    background: var(--accent);
+    transform: rotate(-6deg);
+  }
+  .price-block .now {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 9.4mm;
+    color: var(--accent-light);
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 0.4mm;
+  }
+  .price-block .now .yen { font-size: 4.9mm; margin-right: 0.3mm; }
+  .price-block .now .unit { font-size: 2.4mm; color: var(--base); margin-left: 0.6mm; font-weight: 500; }
+  .price-block .pill {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 0.7mm 2.3mm;
+    border-radius: 10mm;
+    font-size: 2.1mm;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-top: 1.8mm;
+  }
+  .price-block .bonus {
+    margin-top: 2mm;
+    padding-top: 1.4mm;
+    border-top: 0.3mm solid var(--main-soft);
+    font-size: 2.1mm;
+    color: var(--accent-light);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ===== 申込（コンパクト） ===== */
+  .apply {
+    padding: 2mm 14mm;
+    background: var(--base-soft);
+    display: grid;
+    grid-template-columns: 1fr 18mm;
+    gap: 4mm;
+    align-items: center;
+  }
+  .apply .label {
+    font-size: 2mm;
+    color: var(--accent);
+    letter-spacing: 0.32em;
+    margin-bottom: 0.6mm;
+    font-weight: 700;
+  }
+  .apply .head {
+    font-family: "Hiragino Mincho ProN", serif;
+    font-size: 3.4mm;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.8mm;
+    color: var(--main);
+  }
+  .apply .head .em { color: var(--accent); }
+  .apply .perks {
+    font-size: 2.2mm;
+    color: var(--main);
+    font-weight: 500;
+  }
+  .apply .perks .check { color: var(--accent); font-weight: 700; margin-right: 0.8mm; }
+  .qr-box { text-align: center; }
+  .qr-box img { width: 18mm; height: 18mm; display: block; }
+
+  /* ===== フッター ===== */
+  .footer {
+    background: var(--main);
+    color: var(--base);
+    padding: 2.5mm 14mm 3mm;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: auto;
+  }
+  .footer-main {
+    font-size: 2.1mm;
+    margin-bottom: 1.1mm;
+    letter-spacing: 0.05em;
+  }
+  .brand-mini { color: var(--accent-light); font-weight: 700; letter-spacing: 0.18em; }
+  .footer-sources {
+    font-size: 1.85mm;
+    color: var(--main-mute);
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ヘッダー -->
+  <div class="header">
+    <div class="brand">Stock<span class="em">Sense</span></div>
+    <div class="recruit-tag">MONITOR 10 STORES — 京田辺 / 京都市</div>
+  </div>
+
+  <!-- フック -->
+  <div class="hook">
+    <div>
+      <span class="speech">店長、毎日発注に30分かけてませんか？</span>
+      <h1>感覚仕入れを、<br><span class="em">そろそろやめませんか。</span></h1>
+      <p>毎朝の発注、結局「いつもの量」になっていませんか。<br>木曜の雨、土曜の大学休暇、月末の客足の落ち込み。<br><span class="highlight">過去の売上をAIが学習し、明日の最適な仕入れ量を毎朝提案します。</span></p>
+    </div>
+    <div class="hook-stats">
+      <div class="head">飲食店、2025年の現実</div>
+      <div class="row"><span class="label">飲食店倒産数</span><span class="num">900<span class="unit">件</span></span></div>
+      <div class="row"><span class="label">食品値上げ品目</span><span class="num">20,609<span class="unit">品</span></span></div>
+      <div class="row"><span class="label">店長の発注業務</span><span class="num">月15<span class="unit">h以上</span></span></div>
+    </div>
+  </div>
+
+  <!-- 機能 -->
+  <div class="features">
+    <div class="features-eyebrow">— FEATURES / 使える機能 —</div>
+    <div class="features-title">「毎日のあの作業」を、<span class="em">AIに任せる。</span></div>
+
+    <div class="plan-section">
+      <div class="plan-header">
+        <span class="plan-badge">STANDARD</span>
+        <span class="plan-headline">毎日の在庫と発注を、ぜんぶ自動化</span>
+        <span class="plan-price">¥7,500<span class="small">/月</span></span>
+      </div>
+      <div class="feature-grid-2">
+        <div class="feature-card">
+          <div class="feature-name"><span class="num">01</span>在庫管理</div>
+          <div class="feature-detail">食材の在庫量を一覧で確認、棚卸し記録、<span class="em">在庫切れの自動アラート</span>まで。「あれ、もう無かったっけ？」を無くします。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-name"><span class="num">02</span>AI 仕入れ提案</div>
+          <div class="feature-detail">売上・天気・祝日・イベントを読んでAIが<span class="em">食材ごとの最適な発注量を毎朝計算</span>。仕入れ先ごとにまとめて表示するので発注作業がスムーズに。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plan-section">
+      <div class="plan-header">
+        <span class="plan-badge pro">PRO OPTION</span>
+        <span class="plan-headline">3機能セットでさらに +¥1,500（個別だと各 +¥700）</span>
+        <span class="plan-price">¥9,000<span class="small">/月</span></span>
+      </div>
+      <div class="feature-grid-3">
+        <div class="feature-card">
+          <div class="feature-name"><span class="num">03</span>予約管理</div>
+          <div class="feature-detail">ネット予約の受付と予約台帳を一画面で。<span class="em">予約数が仕入れ予測にも自動反映</span>されます。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-name"><span class="num">04</span>シフト管理</div>
+          <div class="feature-detail">スタッフのシフト申請・承認・週間シフト表まで。<span class="em">AIシフト自動生成</span>で組む手間を削減。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-name"><span class="num">05</span>売上分析</div>
+          <div class="feature-detail">過去の売上をグラフで可視化。<span class="em">週・月のトレンドと曜日別の傾向</span>を経営判断に活用。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 時間バンド -->
+  <div class="time-band">
+    <div class="time-band-eyebrow">— TIME SAVINGS / 店長の時間が、自由になります —</div>
+    <div class="time-grid">
+      <div class="time-card">
+        <div class="t-label">発注検討（毎日）</div>
+        <div class="t-compare"><span class="before">30分</span><span class="arrow-time">→</span><span class="after">5分</span></div>
+        <div class="t-note">天気・客足・在庫の判断<br>→ AI提案を確認するだけ</div>
+      </div>
+      <div class="time-card">
+        <div class="t-label">棚卸し（月1回）</div>
+        <div class="t-compare"><span class="before">2時間</span><span class="arrow-time">→</span><span class="after">30分</span></div>
+        <div class="t-note">手書き・電卓集計から<br>→ スマホ入力＋差分自動</div>
+      </div>
+      <div class="time-card highlight">
+        <div class="t-label">★ 月の合計 浮く時間</div>
+        <div class="t-compare"><span class="after">約10<span class="small">時間/月</span></span></div>
+        <div class="t-note">＝バイト時給¥1,200で<br>¥12,000相当 ※時間価値</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI + 価格 -->
+  <div class="sim-price">
+    <div class="sim-eyebrow">— SIMULATION —</div>
+    <div class="sim-title">店長の時間を月10時間、属人化を解消。</div>
+    <div class="sim-grid">
+      <div>
+        <table class="sim-table">
+          <tr><td>月商¥1,500,000・原価率35%（食材費 約¥520,000/月）</td><td>個人店モデル</td></tr>
+          <tr><td>① 発注業務 30分/日 → 5分/日（月10時間 浮く）</td><td>時間価値 +¥12,000<sup>*</sup></td></tr>
+          <tr><td>② 廃棄ロス（食材費の5%）の削減を目指す</td><td>月 数千円目安<sup>†</sup></td></tr>
+          <tr><td>STANDARDプラン 月額（本番価格・税込）</td><td>− ¥ 7,500</td></tr>
+          <tr class="result"><td>店長は早く帰れる ／ 誰でも発注できる店に</td><td>月10時間 浮く</td></tr>
+        </table>
+        <div class="sim-note"><sup>*</sup>時間価値＝バイト時給¥1,200換算（現金収入ではない） <sup>†</sup>食材費の3〜8%が業界平均・実績は導入後共有</div>
+      </div>
+
+      <div class="price-block">
+        <div>
+          <div class="label">MONITOR PRICE</div>
+          <div class="title-mini">3ヶ月モニター価格<br>（Pro 全機能込み）</div>
+          <div class="old">通常 ¥9,000/月</div>
+          <div class="now"><span class="yen">¥</span>3,300<span class="unit">/月（税込）</span></div>
+          <div class="pill">10店舗 限定</div>
+        </div>
+        <div class="bonus">★ モニター終了後も<br>¥7,500のままPro継続OK</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 申込 -->
+  <div class="apply">
+    <div>
+      <div class="label">APPLY VIA QR — 3 MIN</div>
+      <div class="head">10店舗限定、<span class="em">先着順。</span></div>
+      <div class="perks">
+        <span class="check">✓</span>初期設定無料サポート　／　申し込みは右のQRコードから
+      </div>
+    </div>
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSfuSZMdIvGIVcIkB0WAOECaDTI6srnKKBzvpTalRU1LUvsOxA%2Fviewform&margin=0&ecc=M&bgcolor=f4ede0" alt="申込QR" />
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <div class="footer">
+    <div class="footer-main">
+      <span class="brand-mini">STOCKSENSE</span> ｜ 飲食店オーナーのAI仕入れ予測ツール ｜ お問い合わせ：sunshine0811yu@gmail.com
+    </div>
+    <div class="footer-sources">
+      出典：帝国データバンク（倒産・値上げ動向）／環境省・農林水産省（食品ロス統計）／アスカフードコンサル他（業務時間目安）／業界統計
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
